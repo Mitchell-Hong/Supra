@@ -26,3 +26,7 @@ export const AuthProvider = ({ children }) => {
     </AuthContext.Provider>
   );
 }
+
+export function useAuth() {
+  return useContext(AuthContext);
+}
