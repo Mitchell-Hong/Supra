@@ -36,9 +36,11 @@ class ItemViewSet(viewsets.ModelViewSet):
 class RegisterView(generics.CreateAPIView):
   serializer_class = RegisterSerializer
   permission_classes = [AllowAny]
+  authentication_classes = []
 
 # https://www.django-rest-framework.org/api-guide/authentication/#by-exposing-an-api-endpoint
 class LoginView(ObtainAuthToken):
+  authentication_classes = []
   def post(self, request, *args, **kwargs):
     serializer = self.serializer_class(data = request.data, context = {'request': request})
     serializer.is_valid(raise_exception = True)
